@@ -2,7 +2,7 @@
 # Shared helpers for the build and run scripts (sourced, not run directly).
 # Claude Fable - 2026-11-24: everything is relative to where this repository was cloned (it used to assume ~/Downloads).
 PROJ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"   # this file lives in scripts/
-FW="$PROJ"   # the mac32 recompiler + runtime live in ./mac32
+FW="$PROJ/framework"   # the mac32 recompiler + runtime: Recomp-Framework, a git submodule
 cd "$PROJ" || { echo "project folder not found: $PROJ"; exit 1; }
 # The user's own copy of the game. setup.sh makes orig.bin a link to its executable; everything else is found from
 # that link, so a copy outside the default Steam folder works too.

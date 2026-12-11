@@ -42,6 +42,11 @@ const Rt32Game rt32_game = {
     .height = 720,
     .exe_sha256 = GAME_EXE_SHA256,
     .exe_version = "BioShock Infinite for Mac (Aspyr), Steam build",
+    // Off by default in the framework (see game32.h); this port was built and tested with all four on.
+    .gl_fast_buffers = 1,       // buffer aliasing, dirty-page uploads, glBufferSubData orphaning
+    .gl_invariant_position = 1, // fixes hatched holes on skinned meshes (multi-pass depth EQUAL tests)
+    .metalfx = 1,               // MetalFX upscaling when the window is bigger than the game's picture
+    .cf_release = 1,            // CFRelease really releases guest CoreFoundation handles
 };
 
 #define ENGINE_LOOP 0x1bdd0f8u
