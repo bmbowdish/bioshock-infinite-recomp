@@ -16,6 +16,36 @@ endorsed by the game's developers or publishers. **I cannot guarantee there is n
   Without FFmpeg the game runs but its videos stay black.
 - About 3 GB of free disk space for the build.
 
+## Install
+
+**There's no game download.** The app is built on your Mac **from your own copy** of the game.
+
+### The easy way: BioShock Mac Installer
+
+An app that does everything under *Build it* for you and walks you through it. You don't need to know anything
+about code or Terminal.
+
+1. Download **BioShock.Mac.Installer.zip** from the
+   [latest release](https://github.com/bmbowdish/bioshock-infinite-recomp/releases/latest) (under Assets). Safari
+   unzips it for you; if you see a .zip instead of the app, double-click it.
+2. Drag **BioShock Mac Installer** into your Applications folder, then double-click it.
+3. **The first time, your Mac stops it from opening.** That's normal: the installer is free and isn't registered
+   with Apple, so macOS can't tell who made it. You only have to let it in once:
+   - A message says "BioShock Mac Installer" Not Opened. Click **Done**. Don't click Move to Trash.
+   - Open **System Settings** and click **Privacy & Security** in the sidebar.
+   - Scroll down to the **Security** section. It says "BioShock Mac Installer" was blocked. Click **Open Anyway**.
+   - A message asks if you want to open it. Click **Open Anyway**, then type your Mac's password.
+4. The installer opens. Click **Continue** through its screens, then **Install**:
+   - It checks your Mac, and offers Apple's developer tools if they're missing.
+   - It finds BioShock Infinite in your Steam libraries, on any drive, and checks it's the supported build. Or
+     drag BioShock3.app in.
+   - With Homebrew installed, it can add FFmpeg so the game's videos play.
+   - It downloads the port, converts and builds the game (often 10 to 20 minutes), and puts
+     **BioShockInfiniteRecomp** in your Applications folder.
+
+To build the installer yourself: `installer/build.sh` (it makes `installer/build/BioShock Mac Installer.app`, and a
+zip of it). Built inside a checkout, it uses that checkout instead of downloading one.
+
 ## Build it
     git clone https://github.com/bmbowdish/bioshock-infinite-recomp.git
     cd bioshock-infinite-recomp
