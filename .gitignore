@@ -97,3 +97,6 @@ git_commit.sh
 !/setup.sh
 !/build_app.sh
 /local/
+
+# --- the installer: its picture is tracked, its build output is not (installer/.gitignore) ---
+!installer/Resources/Logo.png
