@@ -50,16 +50,16 @@ if it will not start. To check by hand:
 ### Controllers
 Xbox, PlayStation and Switch Pro controllers work, wired or over Bluetooth, through Apple's GameController
 framework: connect the controller before or while the game is running and it is picked up automatically.
-Tested with an Xbox controller. Rumble is not implemented yet.
+Tested with an Xbox controller. Controllers rumble through CoreHaptics (each motor separately on
+controllers with two, such as Xbox); `RT_HAPTICS=off` turns rumble off.
 
 ### Keys added by the port
 | Key | What it does |
 |---|---|
 | **F12** | Shows or hides the performance overlay in the top-left corner: frame rate and frame time, the resolution and whether MetalFX is upscaling, and memory use. |
 | **F9** | Switches between MetalFX upscaling and a plain stretch, to compare them. Only has an effect while the game renders below the window's size. |
-| **F10** | Saves the next 48 frames as PNG images, exactly as drawn, for tracking down one-frame visual glitches. They go to the folder named in `RT32_SHOT_DIR` (the working directory if unset). Expect a short pause while they are written. |
 
-**On Mac keyboards, hold `fn` with these keys** (`fn`+`F12`, `fn`+`F9`, `fn`+`F10`).
+**On Mac keyboards, hold `fn` with these keys** (`fn`+`F12`, `fn`+`F9`).
 
 ### Optional switches
 Set these as environment variables when starting the app from Terminal, for example
@@ -78,7 +78,6 @@ Set these as environment variables when starting the app from Terminal, for exam
   finishes building its shader; each one happens once per Mac. `RT32_WARM=1` (experimental) moves that work into
   the loading screen.
 - The game's volume sliders do not affect video sound.
-- Controllers do not rumble yet.
 - Tested on a small number of Macs. Reports are welcome.
 
 ## Layout
@@ -86,7 +85,7 @@ Set these as environment variables when starting the app from Terminal, for exam
 |---|---|
 | `setup.sh`, `build_app.sh` | The two commands above. |
 | `game/` | Everything specific to this game: `game32.c` (engine start-up, resolution and fullscreen hooks, texture pool, supported build), `starts.txt` (extra function-start addresses for the translator) and `hle.txt` (functions replaced by host implementations). |
-| `mac32/` | The recompiler and runtime, from NightSightProductions' Recomp-Framework `mac32` target (MIT, see `mac32/LICENSE`), with this project's changes. `tools/recomp32.py` translates i386 to C; `runtime/` is the host side. |
+| `framework/` | [Recomp-Framework](https://github.com/bmbowdish/Recomp-Framework), a git submodule (`setup.sh` fetches it). The port uses its `mac32` target: `mac32/tools/recomp32.py` translates i386 to C, `mac32/runtime/` is the host side. The Makefile turns on the framework's opt-in features this port was tested with. |
 | `scripts/` | Development scripts: `rebuild.sh` (compile and run), `regen.sh` (re-translate, compile, run), `build_only.sh`, `freeplay.sh` (run until you quit), `bundle.sh`, `format.sh`, and `benchmark.sh` (an unattended measurement run; `summarize_log.py` turns any run log into a short performance summary). |
 | `docs/` | `STARTS_AUDIT.md`: how bad entries in `starts.txt` caused real crashes, and how the list was audited. |
 | `Makefile`, `requirements.txt`, `.clang-format` | Build settings, the translator's Python packages, and the code style. |
@@ -95,8 +94,8 @@ Created when you build (never committed): `orig.bin` (a link to your game), `gen
 (the compiled app), `.venv/` (the translator's Python environment) and `logs/` (build and run output).
 
 ## Licence
-The port's own source is under the MIT licence (`LICENSE`). `mac32/` is derived from Recomp-Framework, also MIT, and
-keeps its original notice in `mac32/LICENSE`; `mac32/third_party/stb_vorbis.c` carries its own terms in the file.
+The port's own source is under the MIT licence (`LICENSE`). `framework/` is Recomp-Framework, also MIT, under its own
+`framework/LICENSE`; `framework/mac32/third_party/stb_vorbis.c` carries its own terms in the file.
 The licence covers this repository only. It grants no rights to BioShock Infinite itself, and the app you build
 contains code translated from the game, which is not covered and must not be redistributed.
 

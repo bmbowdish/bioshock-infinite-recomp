@@ -42,6 +42,12 @@ const Rt32Game rt32_game = {
     .height = 720,
     .exe_sha256 = GAME_EXE_SHA256,
     .exe_version = "BioShock Infinite for Mac (Aspyr), Steam build",
+    // Off by default in the framework (see game32.h). The first four were on when this port was built and tested.
+    .gl_fast_buffers = 1,       // buffer aliasing, dirty-page uploads, glBufferSubData orphaning
+    .gl_invariant_position = 1, // fixes hatched holes on skinned meshes (multi-pass depth EQUAL tests)
+    .metalfx = 1,               // MetalFX upscaling when the window is bigger than the game's picture
+    .cf_release = 1,            // CFRelease really releases guest CoreFoundation handles
+    .pad_rumble = 1,            // controller rumble through CoreHaptics
 };
 
 #define ENGINE_LOOP 0x1bdd0f8u
@@ -124,6 +130,9 @@ static void dump_loc_globals(const char *tag) { // Localize() bails out early if
             rd32(0x1bdf720u), rd32(0x1bdf738u));
 }
 int game32_start(CPU *c) {
+    // fn+F12 toggles the performance overlay (README). The framework gives F12 to the game unless RT32_HUD is set;
+    // "0" turns the key on with the overlay hidden at launch. A value the player set is kept.
+    setenv("RT32_HUD", "0", 0);
     host_pad_read(0, NULL); // Claude Fable - 2026-11-24: start watching for controllers before the engine first asks
     // The engine builds its base directory from getcwd() + "Binaries/Win32" (UE3 convention) and finds XGame/Config two levels up.
     // Aspyr's data lives in <app>/Contents/GameData, so that is the working directory the game expects. ⚠ inferred, not verified.

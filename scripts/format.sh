@@ -7,7 +7,7 @@ mkdir -p logs; exec > logs/format_out.txt 2>&1
 CF=$(xcrun --find clang-format 2>/dev/null); [ -x "$CF" ] || CF=$(command -v clang-format); [ -x "$CF" ] || CF=/opt/homebrew/bin/clang-format
 if [ ! -x "$CF" ]; then echo "clang-format: NOT FOUND"; ls /opt/homebrew/opt/llvm/bin/clang-format 2>&1; exit 1; fi
 echo "clang-format: $CF"; "$CF" --version
-FILES="game/game32.c $(ls mac32/runtime/*.c mac32/runtime/*.m mac32/runtime/*.h mac32/template/*.c 2>/dev/null)"
+FILES="game/game32.c"
 hashes() { for o in build/m32/*.o build/game/*.o; do [ -f "$o" ] && echo "$(otool -t "$o" | tail -n +2 | shasum | cut -c1-16) $(basename "$o")"; done; }
 MODE="${1:-$(cat format_mode 2>/dev/null)}"
 if [ "$MODE" = "apply" ]; then
