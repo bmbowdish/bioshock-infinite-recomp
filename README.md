@@ -50,7 +50,8 @@ if it will not start. To check by hand:
 ### Controllers
 Xbox, PlayStation and Switch Pro controllers work, wired or over Bluetooth, through Apple's GameController
 framework: connect the controller before or while the game is running and it is picked up automatically.
-Tested with an Xbox controller. Rumble is not implemented yet.
+Tested with an Xbox controller. Controllers rumble through CoreHaptics (each motor separately on
+controllers with two, such as Xbox); `RT_HAPTICS=off` turns rumble off.
 
 ### Keys added by the port
 | Key | What it does |
@@ -77,7 +78,6 @@ Set these as environment variables when starting the app from Terminal, for exam
   finishes building its shader; each one happens once per Mac. `RT32_WARM=1` (experimental) moves that work into
   the loading screen.
 - The game's volume sliders do not affect video sound.
-- Controllers do not rumble yet.
 - Tested on a small number of Macs. Reports are welcome.
 
 ## Layout
